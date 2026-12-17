@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Marbers - Spécialiste en Marbre</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <style>
+      @media (max-width: 1300px) {
+        .equipe-section {
+            display: none;
+        }
+    }
+        :root {
+            --primary-color: #7a5e41;
+            --secondary-color: #e9e2d9;
+            --accent-color: #5c4731;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        .navbar {
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .navbar-brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: bold;
+            font-size: 1.5rem;
+        }
+        
+        .card {
+            transition: transform 0.3s, box-shadow 0.3s;
+            border-radius: 8px;
+            overflow: hidden;
+            border: none;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+        
+        .btn-primary {
+            background-color: var(--primary-color);
+            border-color: var(--primary-color);
+        }
+        
+        .btn-primary:hover {
+            background-color: var(--accent-color);
+            border-color: var(--accent-color);
+        }
+        
+        .btn-outline-success {
+            color: white;
+            border-color: white;
+        }
+        
+        .btn-outline-success:hover {
+            background-color: white;
+            color: var(--primary-color);
+        }
+        
+        .section-title {
+            position: relative;
+            margin-bottom: 2rem;
+            padding-bottom: 0.5rem;
+            text-align: center;
+            font-weight: bold;
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 50px;
+            height: 3px;
+            background-color: var(--primary-color);
+        }
+        
+        .team-section {
+            background-color: var(--secondary-color);
+            padding: 3rem 0;
+        }
+        
+        .contact-section {
+            background-color: #f8f9fa;
+            padding: 2rem 0;
+        }
+        
+        .contact-info i {
+            color: var(--primary-color);
+            margin-right: 10px;
+            font-size: 1.2rem;
+        }
+        
+        .carousel-item img {
+            height: 500px;
+            object-fit: cover;
+        }
+        
+        .carousel-caption {
+            background-color: rgba(0, 0, 0, 0.5);
+            border-radius: 10px;
+            padding: 20px;
+        }
+        
+        footer {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 2rem 0;
+        }
+        
+        @media (max-width: 1300px) {
+            .team-section {
+                padding: 2rem 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark sticky-top" style="background-color: var(--primary-color);">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                <img src="logo.png" alt="Marbers Logo" width="47" height="47" class="d-inline-block align-text-top">
+                Marbers
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarSupportedContent">
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                    <li class="nav-item">
+                        <a class="nav-link active" aria-current="page" href="#accueil"><i class="bi bi-house-door"></i> Accueil</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#produits"><i class="bi bi-gem"></i> Produits</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#equipe"><i class="bi bi-people"></i> Notre Équipe</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#contact"><i class="bi bi-envelope"></i> Contact</a>
+                    </li>
+                </ul>
+                <form class="d-flex" role="search">
+                    <input class="form-control me-2" type="search" placeholder="Rechercher" aria-label="Search">
+                    <button class="btn btn-outline-success" type="submit"><i class="bi bi-search"></i></button>
+                </form>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Carousel -->
+    <section id="accueil">
+        <div id="heroCarousel" class="carousel slide" data-bs-ride="carousel">
+            <div class="carousel-indicators">
+                <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
+                <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="1" aria-label="Slide 2"></button>
+                <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="2" aria-label="Slide 3"></button>
+            </div>
+            <div class="carousel-inner">
+                <div class="carousel-item active">
+                    <img src="marber11.png" class="d-block w-100" alt="Marbre de luxe" loading="lazy">
+                    <div class="carousel-caption d-none d-md-block">
+                        <h2>Excellence en Marbre</h2>
+                        <p>Des pierres naturelles de la plus haute qualité pour votre intérieur</p>
+                        <button class="btn btn-light">Découvrir nos produits</button>
+                    </div>
+                </div>
+                <div class="carousel-item">
+                    <img src="marber12.png" class="d-block w-100" alt="Cuisine en marbre" loading="lazy">
+                    <div class="carousel-caption d-none d-md-block">
+                        <h2>Élégance Intemporelle</h2>
+                        <p>Transformez votre espace avec nos marbres exclusifs</p>
+                        <button class="btn btn-light">Nos réalisations</button>
+                    </div>
+                </div>
+                <div class="carousel-item">
+                    <img src="marber13.png" class="d-block w-100" alt="Salle de bain en marbre" loading="lazy">
+                    <div class="carousel-caption d-none d-md-block">
+                        <h2>Artisanat et Précision</h2>
+                        <p>Notre expertise au service de votre projet</p>
+                        <button class="btn btn-light">Nous contacter</button>
+                    </div>
+                </div>
+            </div>
+            <button class="carousel-control-prev" type="button" data-bs-target="#heroCarousel" data-bs-slide="prev">
+                <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                <span class="visually-hidden">Précédent</span>
+            </button>
+            <button class="carousel-control-next" type="button" data-bs-target="#heroCarousel" data-bs-slide="next">
+                <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                <span class="visually-hidden">Suivant</span>
+            </button>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section id="produits" class="py-5">
+        <div class="container">
+            <h2 class="section-title">Nos Produits de Marbre</h2>
+            <div class="row justify-content-center g-4">
+                <div class="col-md-4 d-flex align-items-stretch">
+                    <div class="card h-100 w-100">
+                        <img src="marber32.png" class="card-img-top" alt="Marbre Vert Guatemala" style="height: 250px; object-fit: cover;" loading="lazy">
+                        <div class="card-body d-flex flex-column">
+                            <h5 class="card-title fw-bold">Marbre Vert Guatemala</h5>
+                            <p class="card-text flex-grow-1">Ce marbre exotique se distingue par sa teinte verte profonde et ses fines veines blanches. Il est souvent utilisé pour créer des ambiances naturelles et élégantes.</p>
+                            <div class="d-grid">
+                                <button class="btn btn-primary mt-auto"><i class="bi bi-eye"></i> Voir plus</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+        
+                <div class="col-md-4 d-flex align-items-stretch">
+                    <div class="card h-100 w-100">
+                        <img src="marber21.png" class="card-img-top" alt="Marbre Blanc de Carrare" style="height: 250px; object-fit: cover;" loading="lazy">
+                        <div class="card-body d-flex flex-column">
+                            <h5 class="card-title fw-bold">Marbre Blanc de Carrare</h5>
+                            <p class="card-text flex-grow-1">Ce marbre italien est célèbre pour sa pureté et son élégance. Utilisé dans l'architecture et la décoration intérieure, il apporte une touche de luxe et de raffinement.</p>
+                            <div class="d-grid">
+                                <button class="btn btn-primary mt-auto"><i class="bi bi-eye"></i> Voir plus</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+        
+                <div class="col-md-4 d-flex align-items-stretch">
+                    <div class="card h-100 w-100">
+                        <img src="marber22.png" class="card-img-top" alt="Marbre Noir Marquina" style="height: 250px; object-fit: cover;" loading="lazy">
+                        <div class="card-body d-flex flex-column">
+                            <h5 class="card-title fw-bold">Marbre Noir Marquina</h5>
+                            <p class="card-text flex-grow-1">Ce marbre espagnol est réputé pour sa teinte noire intense et ses veines blanches marquées. Il est souvent utilisé pour des intérieurs modernes et luxueux.</p>
+                            <div class="d-grid">
+                                <button class="btn btn-primary mt-auto"><i class="bi bi-eye"></i> Voir plus</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Team Section -->
+    <section id="equipe" class="team-section py-5">
+        <div class="container" class="equipe-section">
+            <h2 class="section-title">Notre Équipe</h2>
+            <div class="row g-4 justify-content-center">
+                <div class="col-lg-4 col-md-6">
+                    <div class="card text-center h-100">
+                        <div class="p-3">
+                            <img src="personne.png" class="rounded-circle img-fluid mx-auto" style="width: 150px; height: 150px; object-fit: cover;" alt="Elbatoul Haji" loading="lazy">
+                        </div>
+                        <div class="card-body">
+                            <h4 class="card-title">Elbatoul Haji</h4>
+                            <h6 class="text-muted mb-3">Responsable Marketing</h6>
+                            <p class="card-text">Développe et met en place des stratégies pour promouvoir les produits et services de l'entreprise.</p>
+                            <div class="d-flex justify-content-center gap-2 mt-3">
+                                <a href="#" class="btn btn-sm btn-outline-dark"><i class="bi bi-linkedin"></i></a>
+                                <a href="#" class="btn btn-sm btn-outline-dark"><i class="bi bi-envelope"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4 col-md-6">
+                    <div class="card text-center h-100">
+                        <div class="p-3">
+                            <img src="personne.png" class="rounded-circle img-fluid mx-auto" style="width: 150px; height: 150px; object-fit: cover;" alt="Aziz Haji" loading="lazy">
+                        </div>
+                        <div class="card-body">
+                            <h4 class="card-title">Aziz Haji</h4>
+                            <h6 class="text-muted mb-3">Développeur Web</h6>
+                            <p class="card-text">Conçoit et programme des sites web et applications pour améliorer la présence en ligne de l'entreprise.</p>
+                            <div class="d-flex justify-content-center gap-2 mt-3">
+                                <a href="#" class="btn btn-sm btn-outline-dark"><i class="bi bi-linkedin"></i></a>
+                                <a href="#" class="btn btn-sm btn-outline-dark"><i class="bi bi-envelope"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4 col-md-6">
+                    <div class="card text-center h-100">
+                        <div class="p-3">
+                            <img src="personne.png" class="rounded-circle img-fluid mx-auto" style="width: 150px; height: 150px; object-fit: cover;" alt="Nadia Haji" loading="lazy">
+                        </div>
+                        <div class="card-body">
+                            <h4 class="card-title">Nadia Haji</h4>
+                            <h6 class="text-muted mb-3">Comptable</h6>
+                            <p class="card-text">Gère les finances de l'entreprise, incluant les factures, budgets et obligations fiscales.</p>
+                            <div class="d-flex justify-content-center gap-2 mt-3">
+                                <a href="#" class="btn btn-sm btn-outline-dark"><i class="bi bi-linkedin"></i></a>
+                                <a href="#" class="btn btn-sm btn-outline-dark"><i class="bi bi-envelope"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Contact Section -->
+    <section id="contact" class="contact-section py-5">
+        <div class="container">
+            <h2 class="section-title">Contactez-nous</h2>
+            <div class="row g-4">
+                <div class="col-lg-6">
+                    <div class="card h-100 p-4">
+                        <h4 class="mb-4">Nous envoyer un message</h4>
+                        <form>
+                            <div class="mb-3">
+                                <label for="name" class="form-label">Nom complet</label>
+                                <input type="text" class="form-control" id="name" placeholder="Votre nom">
+                            </div>
+                            <div class="mb-3">
+                                <label for="email" class="form-label">Email</label>
+                                <input type="email" class="form-control" id="email" placeholder="Votre email">
+                            </div>
+                            <div class="mb-3">
+                                <label for="message" class="form-label">Message</label>
+                                <textarea class="form-control" id="message" rows="4" placeholder="Votre message"></textarea>
+                            </div>
+                            <button type="submit" class="btn btn-primary w-100">Envoyer</button>
+                        </form>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="card h-100">
+                        <div class="card-body p-4">
+                            <h4 class="mb-4">Informations de contact</h4>
+                            <div class="contact-info mb-4">
+                                <p><i class="bi bi-envelope-fill"></i> Email: Elbatoul@exemple.com</p>
+                                <p><i class="bi bi-telephone-fill"></i> Téléphone: +212 600000001</p>
+                                <p><i class="bi bi-geo-alt-fill"></i> Adresse: Casa Blanca, Maroc</p>
+                                <p><i class="bi bi-clock-fill"></i> Horaires: Lun-Ven: 9h-18h | Sam: 9h-13h</p>
+                            </div>
+                            <div class="ratio ratio-16x9 h-75">
+                                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d106376.72692335998!2d-7.6278850743286545!3d33.57281299999999!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xda7cd4778aa113b%3A0xb06c1d84f310fd3!2sCasablanca%2C%20Morocco!5e0!3m2!1sen!2s!4v1710963612867!5m2!1sen!2s" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Footer -->
+    <footer class="mt-5">
+        <div class="container">
+            <div class="row gy-4">
+                <div class="col-lg-4">
+                    <h4>Marbers</h4>
+                    <p>Spécialiste du marbre de luxe au Maroc depuis 2005. Nous proposons les plus beaux marbres du monde pour vos projets d'intérieur et d'extérieur.</p>
+                    <div class="d-flex gap-3 mt-3">
+                        <a href="#" class="text-white"><i class="bi bi-facebook fs-5"></i></a>
+                        <a href="#" class="text-white"><i class="bi bi-instagram fs-5"></i></a>
+                        <a href="#" class="text-white"><i class="bi bi-linkedin fs-5"></i></a>
+                    </div>
+                </div>
+                <div class="col-lg-4">
+                    <h4>Liens Rapides</h4>
+                    <ul class="list-unstyled">
+                        <li><a href="#accueil" class="text-white text-decoration-none">Accueil</a></li>
+                        <li><a href="#produits" class="text-white text-decoration-none">Produits</a></li>
+                        <li><a href="#equipe" class="text-white text-decoration-none">Notre Équipe</a></li>
+                        <li><a href="#contact" class="text-white text-decoration-none">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-4">
+                    <h4>Newsletter</h4>
+                    <p>Abonnez-vous pour recevoir nos dernières nouvelles et offres spéciales.</p>
+                    <div class="input-group mb-3">
+                        <input type="email" class="form-control" placeholder="Votre email">
+                        <button class="btn btn-light" type="button">S'abonner</button>
+                    </div>
+                </div>
+            </div>
+            <hr class="mt-4 border-light">
+            <div class="text-center py-2">
+                <p class="mb-0">&copy; 2025 Marbers. Tous droits réservés.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Enable tooltips
+        document.addEventListener('DOMContentLoaded', function () {
+            var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'))
+            var tooltipList = tooltipTriggerList.map(function (tooltipTriggerEl) {
+                return new bootstrap.Tooltip(tooltipTriggerEl)
+            })
+        });
+        
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
+</body>
+</html>
